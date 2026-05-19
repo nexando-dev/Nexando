@@ -3,15 +3,39 @@
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { staggerContainer, staggerItem } from "@/lib/animations";
+import { useState } from "react";
+import { Modal } from "@/components/ui/Modal";
+import { ContactForm } from "@/components/ContactForm";
 
 export const Footer = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const currentYear = new Date().getFullYear();
 
-  const links = {
+  const links: { [key: string]: string[] } = {
     Product: ["Features", "Pricing", "Security", "Roadmap"],
     Company: ["About", "Blog", "Careers", "Contact"],
     Resources: ["Docs", "API", "Community", "Support"],
     Legal: ["Privacy", "Terms", "Cookies", "Compliance"],
+  };
+
+  const handleFooterLinkClick = (item: string) => {
+    if (item === "Contact") {
+      setIsModalOpen(true);
+    } else {
+      // Scroll to relevant sections for other items
+      const sectionMap: { [key: string]: string } = {
+        About: "#about",
+        Features: "#what-we-build",
+        Careers: "#cta",
+      };
+      const href = sectionMap[item];
+      if (href) {
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    }
   };
 
   return (
@@ -47,12 +71,12 @@ export const Footer = () => {
                 <ul className="space-y-2">
                   {items.map((item) => (
                     <li key={item}>
-                      <a
-                        href="#"
-                        className="text-white/60 text-sm hover:text-white transition-colors duration-300"
+                      <button
+                        onClick={() => handleFooterLinkClick(item)}
+                        className="text-white/60 text-sm hover:text-white transition-colors duration-300 bg-transparent border-none cursor-pointer text-left"
                       >
                         {item}
-                      </a>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -78,6 +102,14 @@ export const Footer = () => {
           </motion.div>
         </motion.div>
       </Container>
+
+      <Modal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)}
+        title="Contact Us"
+      >
+        <ContactForm onClose={() => setIsModalOpen(false)} />
+      </Modal>
     </footer>
   );
 };

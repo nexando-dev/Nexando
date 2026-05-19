@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Menu, X } from "lucide-react";
+import { Modal } from "@/components/ui/Modal";
+import { ContactForm } from "@/components/ContactForm";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -15,6 +17,7 @@ const navLinks = [
 
 export const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -67,7 +70,11 @@ export const Header = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <Button variant="primary" size="sm">
+              <Button 
+                variant="primary" 
+                size="sm"
+                onClick={() => setIsModalOpen(true)}
+              >
                 Get Started
               </Button>
             </motion.div>
@@ -111,13 +118,29 @@ export const Header = () => {
               </a>
             ))}
             <div className="pt-4 border-t border-white/10">
-              <Button variant="primary" size="sm" className="w-full">
+              <Button 
+                variant="primary" 
+                size="sm" 
+                className="w-full"
+                onClick={() => {
+                  setIsModalOpen(true);
+                  setIsOpen(false);
+                }}
+              >
                 Get Started
               </Button>
             </div>
           </div>
         </motion.div>
       </Container>
+
+      <Modal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)}
+        title="Get Started with Nexando"
+      >
+        <ContactForm onClose={() => setIsModalOpen(false)} />
+      </Modal>
     </header>
   );
 };

@@ -1,19 +1,36 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Section, SectionContent } from "@/components/ui/Section";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { Mail, Linkedin, Github, Twitter } from "lucide-react";
+import { Modal } from "@/components/ui/Modal";
+import { ContactForm } from "@/components/ContactForm";
 
 export const CTASection = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const socialLinks = [
     { icon: Mail, label: "Email", href: "mailto:hello@nexando.io" },
-    { icon: Linkedin, label: "LinkedIn", href: "#" },
-    { icon: Github, label: "GitHub", href: "#" },
-    { icon: Twitter, label: "Twitter", href: "#" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
+    { icon: Github, label: "GitHub", href: "https://github.com" },
+    { icon: Twitter, label: "Twitter", href: "https://twitter.com" },
   ];
+
+  const handleSocialClick = (href: string) => {
+    if (href.startsWith("mailto:")) {
+      window.location.href = href;
+    } else {
+      window.open(href, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  const handleScheduleConversation = () => {
+    setIsModalOpen(true);
+  };
 
   return (
     <Section id="cta" className="relative py-32 md:py-40">
@@ -49,10 +66,18 @@ export const CTASection = () => {
               variants={staggerItem}
               className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
             >
-              <Button variant="primary" size="lg">
+              <Button 
+                variant="primary" 
+                size="lg"
+                onClick={() => setIsModalOpen(true)}
+              >
                 Get Started
               </Button>
-              <Button variant="secondary" size="lg">
+              <Button 
+                variant="secondary" 
+                size="lg"
+                onClick={handleScheduleConversation}
+              >
                 Schedule a Conversation
               </Button>
             </motion.div>
@@ -70,21 +95,30 @@ export const CTASection = () => {
             >
               <p className="text-white/60 text-sm self-center">Connect with us:</p>
               {socialLinks.map((social, i) => (
-                <motion.a
+                <motion.button
                   key={i}
-                  href={social.href}
+                  onClick={() => handleSocialClick(social.href)}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                   className="p-3 rounded-lg border border-white/10 text-white/60 hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300"
                   title={social.label}
+                  type="button"
                 >
                   <social.icon className="w-5 h-5" />
-                </motion.a>
+                </motion.button>
               ))}
             </motion.div>
           </motion.div>
         </SectionContent>
       </Container>
+
+      <Modal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)}
+        title="Get in Touch"
+      >
+        <ContactForm onClose={() => setIsModalOpen(false)} />
+      </Modal>
     </Section>
   );
 };

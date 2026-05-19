@@ -15,10 +15,10 @@ export const Button = ({
     "inline-flex items-center justify-center font-medium transition-all duration-300 rounded-lg";
 
   const variants = {
-    primary: "bg-white text-black hover:bg-white/90 active:scale-95",
+    primary: "bg-white text-black hover:bg-white/90 active:scale-95 disabled:bg-white/50 disabled:cursor-not-allowed",
     secondary:
-      "bg-white/10 text-white border border-white/20 hover:bg-white/15 hover:border-white/30",
-    ghost: "text-white hover:bg-white/5 border border-transparent hover:border-white/10",
+      "bg-white/10 text-white border border-white/20 hover:bg-white/15 hover:border-white/30 disabled:opacity-50 disabled:cursor-not-allowed",
+    ghost: "text-white hover:bg-white/5 border border-transparent hover:border-white/10 disabled:opacity-50 disabled:cursor-not-allowed",
   };
 
   const sizes = {
