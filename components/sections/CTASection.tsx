@@ -1,17 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Section, SectionContent } from "@/components/ui/Section";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { Mail, Linkedin, Github, Twitter } from "lucide-react";
-import { Modal } from "@/components/ui/Modal";
-import { ContactForm } from "@/components/ContactForm";
 
 export const CTASection = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const router = useRouter();
 
   const socialLinks = [
     { icon: Mail, label: "Email", href: "mailto:hello@nexando.io" },
@@ -28,8 +26,12 @@ export const CTASection = () => {
     }
   };
 
+  const handleGetStarted = () => {
+    router.push("/contact");
+  };
+
   const handleScheduleConversation = () => {
-    setIsModalOpen(true);
+    router.push("/contact");
   };
 
   return (
@@ -69,7 +71,7 @@ export const CTASection = () => {
               <Button 
                 variant="primary" 
                 size="lg"
-                onClick={() => setIsModalOpen(true)}
+                onClick={handleGetStarted}
               >
                 Get Started
               </Button>
@@ -112,13 +114,6 @@ export const CTASection = () => {
         </SectionContent>
       </Container>
 
-      <Modal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)}
-        title="Get in Touch"
-      >
-        <ContactForm onClose={() => setIsModalOpen(false)} />
-      </Modal>
     </Section>
   );
 };

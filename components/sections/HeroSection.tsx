@@ -2,28 +2,21 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Button, BadgeGlow, GradientText } from "@/components/ui/Button";
 import { staggerContainer, staggerItem } from "@/lib/animations";
-import { Modal } from "@/components/ui/Modal";
-import { ContactForm } from "@/components/ContactForm";
 
 export const HeroSection = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const router = useRouter();
 
   const handleScrollDown = () => {
-    const aboutSection = document.querySelector("#about");
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: "smooth" });
-    }
+    // Scroll to the very bottom of the page (footer)
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
   };
 
   const handleLearnMore = () => {
-    const whatWeBuild = document.querySelector("#what-we-build");
-    if (whatWeBuild) {
-      whatWeBuild.scrollIntoView({ behavior: "smooth" });
-    }
+    router.push("/services");
   };
 
   return (
@@ -80,7 +73,7 @@ export const HeroSection = () => {
             <Button 
               variant="primary" 
               size="lg"
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => router.push("/about")}
             >
               Explore Our Vision
             </Button>
@@ -109,13 +102,6 @@ export const HeroSection = () => {
         </motion.div>
       </Container>
 
-      <Modal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)}
-        title="Let's Explore Together"
-      >
-        <ContactForm onClose={() => setIsModalOpen(false)} />
-      </Modal>
     </section>
   );
 };

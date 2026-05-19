@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import { Section, SectionTitle, SectionContent } from "@/components/ui/Section";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { Zap, Lightbulb, Rocket } from "lucide-react";
@@ -107,6 +109,13 @@ export const AboutSection = () => {
                 description="Build ventures that grow exponentially with technology that scales alongside your ambitions."
               />
             </motion.div>
+          </div>
+          <div className="mt-12 text-center">
+            <Link href="/about" className="inline-flex">
+              <Button variant="secondary" size="md">
+                Read More About Us
+              </Button>
+            </Link>
           </div>
         </SectionContent>
       </Container>

@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import { Grid } from "@/components/ui/Grid";
 import { Section, SectionTitle, SectionContent } from "@/components/ui/Section";
 import { staggerContainer, staggerItem } from "@/lib/animations";
@@ -101,6 +103,13 @@ export const WhatWeBuildSection = () => {
               with a focus on quality, performance, and user experience. Our multidisciplinary
               team brings together design, engineering, and strategy expertise.
             </p>
+            <div className="mt-8 flex justify-center">
+              <Link href="/services" className="inline-flex">
+                <Button variant="secondary" size="md">
+                  Explore Services
+                </Button>
+              </Link>
+            </div>
           </motion.div>
         </SectionContent>
       </Container>

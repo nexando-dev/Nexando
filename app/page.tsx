@@ -4,8 +4,7 @@ import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { WhatWeBuildSection } from "@/components/sections/WhatWeBuildSection";
-import { VisionPhilosophySection } from "@/components/sections/VisionPhilosophySection";
-import { FutureInitiativesSection } from "@/components/sections/FutureInitiativesSection";
+import { DocsSection } from "@/components/sections/DocsSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { Footer } from "@/components/sections/Footer";
 
@@ -16,8 +15,7 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <WhatWeBuildSection />
-      <VisionPhilosophySection />
-      <FutureInitiativesSection />
+      <DocsSection />
       <CTASection />
       <Footer />
     </main>
