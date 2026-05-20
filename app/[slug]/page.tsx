@@ -131,31 +131,17 @@ const pageData: Record<string, {
     actionHref: "/",
   },
   pricing: {
-    title: "Pricing Plans",
-    subtitle: "Flexible plans for teams at every stage.",
+    title: "Pricing (Personal Project)",
+    subtitle: "This site is a personal showcase, not a services storefront.",
     description:
-      "Nexando offers transparent pricing with options for growing startups, established teams, and enterprise customers.",
+      "Nexando is currently a personal/umbrella project to document ideas and experiments across web, app, and game work. There are no active pricing plans here.",
     highlights: [
-      "Starter plans for early growth.",
-      "Professional options with premium support.",
-      "Enterprise packages with custom services.",
+      "Not a commercial offering — information only.",
+      "If you need to discuss collaboration, use the contact page.",
     ],
-    cards: [
-      {
-        title: "Starter",
-        details: "Perfect for small teams and early-stage projects.",
-      },
-      {
-        title: "Professional",
-        details: "Designed for growing companies who need extra support.",
-      },
-      {
-        title: "Enterprise",
-        details: "Custom solutions, dedicated support, and SLA guarantees.",
-      },
-    ],
-    actionText: "Discuss pricing",
-    actionHref: "/contact",
+    cards: [],
+    actionText: "Back to home",
+    actionHref: "/",
   },
   security: {
     title: "Security & Trust",

@@ -11,8 +11,33 @@ export const HeroSection = () => {
   const router = useRouter();
 
   const handleScrollDown = () => {
-    // Scroll to the very bottom of the page (footer)
-    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    // Scroll to the very bottom of the page (footer) with a controlled duration
+    if (typeof window === "undefined") return;
+
+    // Respect user's reduced motion setting
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      return;
+    }
+
+    const target = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const start = window.scrollY || window.pageYOffset;
+    const distance = target - start;
+    const duration = 1400; // milliseconds (slower, smooth feeling)
+    let startTime: number | null = null;
+
+    const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = easeInOutCubic(progress);
+      window.scrollTo(0, Math.round(start + distance * eased));
+      if (elapsed < duration) requestAnimationFrame(step);
+    };
+
+    requestAnimationFrame(step);
   };
 
   const handleLearnMore = () => {
