@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
@@ -97,13 +96,6 @@ export const DocsSection = () => {
               <DocCategory key={i} {...category} />
             ))}
           </motion.div>
-          <div className="text-center mt-12">
-            <Link href="/docs" className="inline-flex">
-              <button className="px-8 py-3 rounded-lg bg-white/10 hover:bg-accent/20 text-white transition-colors duration-300 font-medium">
-                Visit Documentation
-              </button>
-            </Link>
-          </div>
         </SectionContent>
       </Container>
     </Section>

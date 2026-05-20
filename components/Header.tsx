@@ -10,10 +10,10 @@ import { Modal } from "@/components/ui/Modal";
 import { ContactForm } from "@/components/ContactForm";
 
 const navLinks = [
+  { name: "Home", href: "/" },
   { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Docs", href: "/docs" },
-  { name: "Contact", href: "/contact" },
+  { name: "Projects", href: "/#what-we-build" },
+  { name: "Initiatives", href: "/#initiatives" },
 ];
 
 export const Header = () => {

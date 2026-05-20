@@ -2,46 +2,26 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Button, BadgeGlow, GradientText } from "@/components/ui/Button";
 import { staggerContainer, staggerItem } from "@/lib/animations";
+import { Modal } from "@/components/ui/Modal";
+import { ContactForm } from "@/components/ContactForm";
 
 export const HeroSection = () => {
-  const router = useRouter();
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleScrollDown = () => {
-    // Scroll to the very bottom of the page (footer) with a controlled duration
-    if (typeof window === "undefined") return;
-
-    // Respect user's reduced motion setting
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.scrollTo(0, document.documentElement.scrollHeight);
-      return;
-    }
-
-    const target = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const start = window.scrollY || window.pageYOffset;
-    const distance = target - start;
-    const duration = 1400; // milliseconds (slower, smooth feeling)
-    let startTime: number | null = null;
-
-    const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-    const step = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      const eased = easeInOutCubic(progress);
-      window.scrollTo(0, Math.round(start + distance * eased));
-      if (elapsed < duration) requestAnimationFrame(step);
-    };
-
-    requestAnimationFrame(step);
+    // Scroll to the very bottom of the page (footer)
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
   };
 
   const handleLearnMore = () => {
-    router.push("/services");
+    const whatWeBuild = document.querySelector("#what-we-build");
+    if (whatWeBuild) {
+      whatWeBuild.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -98,7 +78,7 @@ export const HeroSection = () => {
             <Button 
               variant="primary" 
               size="lg"
-              onClick={() => router.push("/about")}
+              onClick={() => setIsModalOpen(true)}
             >
               Explore Our Vision
             </Button>
@@ -127,6 +107,13 @@ export const HeroSection = () => {
         </motion.div>
       </Container>
 
+      <Modal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)}
+        title="Let's Explore Together"
+      >
+        <ContactForm onClose={() => setIsModalOpen(false)} />
+      </Modal>
     </section>
   );
 };

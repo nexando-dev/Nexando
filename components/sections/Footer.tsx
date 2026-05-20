@@ -1,12 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { staggerContainer, staggerItem } from "@/lib/animations";
+import { useState } from "react";
+import { Modal } from "@/components/ui/Modal";
+import { ContactForm } from "@/components/ContactForm";
 
 export const Footer = () => {
-  const router = useRouter();
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const currentYear = new Date().getFullYear();
 
   const links: { [key: string]: string[] } = {
@@ -17,27 +19,34 @@ export const Footer = () => {
   };
 
   const handleFooterLinkClick = (item: string) => {
-    const routeMap: { [key: string]: string } = {
-      About: "/about",
-      Features: "/services",
-      Pricing: "/pricing",
-      Security: "/security",
-      Roadmap: "/roadmap",
-      Blog: "/blog",
-      Careers: "/contact",
-      Contact: "/contact",
-      Docs: "/docs",
-      API: "/api",
-      Community: "/community",
-      Support: "/support",
-      Privacy: "/privacy",
-      Terms: "/terms",
-      Cookies: "/cookies",
-      Compliance: "/compliance",
-    };
-    const path = routeMap[item];
-    if (path) {
-      router.push(path);
+    if (item === "Contact") {
+      setIsModalOpen(true);
+    } else {
+      // Scroll to relevant sections for other items
+      const sectionMap: { [key: string]: string } = {
+        About: "#about",
+        Features: "#what-we-build",
+        Pricing: "#pricing",
+        Security: "#security",
+        Roadmap: "#roadmap",
+        Blog: "#blog",
+        Careers: "#cta",
+        Docs: "#docs",
+        API: "#api",
+        Community: "#community",
+        Support: "#support",
+        Privacy: "#privacy",
+        Terms: "#terms",
+        Cookies: "#cookies",
+        Compliance: "#compliance",
+      };
+      const href = sectionMap[item];
+      if (href) {
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }
     }
   };
 
@@ -106,6 +115,13 @@ export const Footer = () => {
         </motion.div>
       </Container>
 
+      <Modal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)}
+        title="Contact Us"
+      >
+        <ContactForm onClose={() => setIsModalOpen(false)} />
+      </Modal>
     </footer>
   );
 };
